@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     hostname: pgadmin
     ports:
-      - 9393:8080
+      - 9393:80
     networks:
       - database-network
     volumes:
