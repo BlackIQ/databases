@@ -1,15 +1,15 @@
 services:
   postgresql:
     image: postgres:18
-    hostname: postgresql
     container_name: postgresql
-    restart: always
+    restart: unless-stopped
+    hostname: postgresql
     ports:
       - 9898:5432
     networks:
       - database-network
     volumes:
-      - ./data/postgresql:/var/lib/postgresql/data
+      - ./data/postgresql:/var/lib/postgresql
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -17,15 +17,15 @@ services:
 
   timescaledb:
     image: timescale/timescaledb:latest-pg18
-    hostname: timescaledb
     container_name: timescaledb
-    restart: always
+    restart: unless-stopped
+    hostname: timescaledb
     ports:
       - 9797:5432
     networks:
       - database-network
     volumes:
-      - ./data/timescaledb:/var/lib/postgresql/data
+      - ./data/timescaledb:/var/lib/postgresql
     environment:
       POSTGRES_USER: ${TIMESCALEDB_USER}
       POSTGRES_PASSWORD: ${TIMESCALEDB_PASSWORD}
@@ -33,9 +33,9 @@ services:
 
   redis:
     image: redis:8.8.1
-    hostname: redis
     container_name: redis
-    restart: always
+    restart: unless-stopped
+    hostname: redis
     ports:
       - 9696:6379
     networks:
@@ -49,8 +49,9 @@ services:
 
   rabbitmq:
     image: rabbitmq:4-management
-    hostname: rabbitmq
     container_name: rabbitmq
+    restart: unless-stopped
+    hostname: rabbitmq
     ports:
       - 9595:5672
       - 9494:15672
