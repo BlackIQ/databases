@@ -1,0 +1,30 @@
+services:
+  pgadmin:
+    image: dpage/pgadmin4:9
+    container_name: pgadmin
+    restart: unless-stopped
+    hostname: pgadmin
+    ports:
+      - 9393:8080
+    networks:
+      - database-network
+    volumes:
+      - ./data/pgadmin:/var/lib/pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+
+  redisinsight:
+    image: redis/redisinsight
+    container_name: redisinsight
+    restart: unless-stopped
+    hostname: redisinsight
+    ports:
+      - 9292:5540
+    networks:
+      - database-network
+    volumes:
+      - ./data/redisinsight:/data
+
+networks:
+  database-network:
