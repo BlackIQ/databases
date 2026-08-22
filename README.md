@@ -41,6 +41,10 @@ and:
 cd databases
 ```
 
+### Configuration
+
+Copy `.env.example` file to `.env` and fill variables like `TIMESCALEDB_USER`, `REDIS_PASSWORD` or anything else.
+
 ### Run
 
 Just run this command in root of repository to run databases:
