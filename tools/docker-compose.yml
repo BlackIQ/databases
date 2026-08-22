@@ -15,7 +15,7 @@ services:
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
 
   redisinsight:
-    image: redis/redisinsight
+    image: redis/redisinsight:3.8
     container_name: redisinsight
     restart: unless-stopped
     hostname: redisinsight
