@@ -47,20 +47,6 @@ services:
       - --requirepass
       - ${REDIS_PASSWORD}
 
-  mongodb:
-    image: mongo:latest
-    container_name: mongodb
-    restart: unless-stopped
-    hostname: mongodb
-    ports:
-      - 9595:27017
-    volumes:
-      - ./data/mongodb/data:/data/db
-      - ./data/mongodb/config:/data/configdb
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
-
   rabbitmq:
     image: rabbitmq:4-management
     container_name: rabbitmq
