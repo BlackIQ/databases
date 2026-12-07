@@ -1,9 +1,9 @@
-COMPOSE_DB = docker compose -p tgju-database -f docker-compose.yml
+COMPOSE_DB = docker compose -p db-database -f docker-compose.yml
 
 .PHONY: pull up down restart logs ps network pull-images
 
 network:
-	docker network inspect tgju-network >/dev/null 2>&1 || docker network create tgju-network
+	docker network inspect db-network >/dev/null 2>&1 || docker network create db-network
 
 pull:
 	git pull

@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:18-trixie
-    container_name: tgju-postgres
+    container_name: db-postgres
     restart: unless-stopped
     ports:
       - "5432:5432"
@@ -20,7 +20,7 @@ services:
 
   redis:
     image: redis:8-trixie
-    container_name: tgju-redis
+    container_name: db-redis
     restart: unless-stopped
     ports:
       - "6379:6379"
@@ -36,7 +36,7 @@ services:
 
   rabbitmq:
     image: rabbitmq:3.12-management
-    container_name: tgju-rabbitmq
+    container_name: db-rabbitmq
     restart: unless-stopped
     ports:
       - "5672:5672"
