@@ -1,81 +1,66 @@
 services:
-  postgresql:
-    image: postgres:18
-    container_name: postgresql
+  postgres:
+    image: postgres:18-trixie
+    container_name: tgju-postgres
     restart: unless-stopped
-    hostname: postgresql
     ports:
-      - 9898:5432
-    networks:
-      - database-network
+      - "4523:5432"
     volumes:
-      - ./data/postgresql:/var/lib/postgresql
+      - /volumes/databases/postgres:/var/lib/postgresql
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-
-  # timescaledb:
-  #   image: timescale/timescaledb:latest-pg18
-  #   container_name: timescaledb
-  #   restart: unless-stopped
-  #   hostname: timescaledb
-  #   ports:
-  #     - 9797:5432
-  #   networks:
-  #     - database-network
-  #   volumes:
-  #     - ./data/timescaledb:/var/lib/postgresql
-  #   environment:
-  #     POSTGRES_USER: ${TIMESCALEDB_USER}
-  #     POSTGRES_PASSWORD: ${TIMESCALEDB_PASSWORD}
-  #     POSTGRES_DB: ${TIMESCALEDB_DB}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   redis:
-    image: redis:8.0
-    container_name: redis
+    image: redis:8-trixie
+    container_name: tgju-redis
     restart: unless-stopped
-    hostname: redis
     ports:
-      - 9696:6379
-    networks:
-      - database-network
+      - "9763:6379"
     volumes:
-      - ./data/redis:/data
-    command:
-      - redis-server
-      - --requirepass
-      - ${REDIS_PASSWORD}
-
-  # mongodb:
-  #   image: mongo:8.0
-  #   container_name: mongodb
-  #   restart: unless-stopped
-  #   hostname: mongodb
-  #   ports:
-  #     - 9595:27017
-  #   volumes:
-  #     - ./data/mongodb/data:/data/db
-  #     - ./data/mongodb/config:/data/configdb
-  #   environment:
-  #     MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
-  #     MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+      - /volumes/databases/redis:/data
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", 'redis-cli -a "$$REDIS_PASSWORD" ping | grep -q PONG']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   rabbitmq:
     image: rabbitmq:3.12-management
-    container_name: rabbitmq
+    container_name: tgju-rabbitmq
     restart: unless-stopped
-    hostname: rabbitmq
     ports:
-      - 9494:5672
-      - 19494:15672
-    networks:
-      - database-network
+      - "7256:5672"
+      - "17256:15672"
     volumes:
-      - ./data/rabbitmq:/var/lib/rabbitmq
+      - /volumes/databases/rabbitmq:/var/lib/rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+    command:
+      [
+        "sh",
+        "-c",
+        "rabbitmq-plugins enable --offline rabbitmq_prometheus && exec rabbitmq-server",
+      ]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
 
 networks:
-  database-network:
+  default:
+    name: tgju-network
+    external: true
