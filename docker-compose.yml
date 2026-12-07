@@ -15,24 +15,24 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
 
-  timescaledb:
-    image: timescale/timescaledb:latest-pg18
-    container_name: timescaledb
-    restart: unless-stopped
-    hostname: timescaledb
-    ports:
-      - 9797:5432
-    networks:
-      - database-network
-    volumes:
-      - ./data/timescaledb:/var/lib/postgresql
-    environment:
-      POSTGRES_USER: ${TIMESCALEDB_USER}
-      POSTGRES_PASSWORD: ${TIMESCALEDB_PASSWORD}
-      POSTGRES_DB: ${TIMESCALEDB_DB}
+  # timescaledb:
+  #   image: timescale/timescaledb:latest-pg18
+  #   container_name: timescaledb
+  #   restart: unless-stopped
+  #   hostname: timescaledb
+  #   ports:
+  #     - 9797:5432
+  #   networks:
+  #     - database-network
+  #   volumes:
+  #     - ./data/timescaledb:/var/lib/postgresql
+  #   environment:
+  #     POSTGRES_USER: ${TIMESCALEDB_USER}
+  #     POSTGRES_PASSWORD: ${TIMESCALEDB_PASSWORD}
+  #     POSTGRES_DB: ${TIMESCALEDB_DB}
 
   redis:
-    image: redis:8.8.1
+    image: redis:8.0
     container_name: redis
     restart: unless-stopped
     hostname: redis
@@ -47,22 +47,22 @@ services:
       - --requirepass
       - ${REDIS_PASSWORD}
 
-  mongodb:
-    image: mongo:8.0
-    container_name: mongodb
-    restart: unless-stopped
-    hostname: mongodb
-    ports:
-      - 9595:27017
-    volumes:
-      - ./data/mongodb/data:/data/db
-      - ./data/mongodb/config:/data/configdb
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+  # mongodb:
+  #   image: mongo:8.0
+  #   container_name: mongodb
+  #   restart: unless-stopped
+  #   hostname: mongodb
+  #   ports:
+  #     - 9595:27017
+  #   volumes:
+  #     - ./data/mongodb/data:/data/db
+  #     - ./data/mongodb/config:/data/configdb
+  #   environment:
+  #     MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+  #     MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
 
   rabbitmq:
-    image: rabbitmq:4-management
+    image: rabbitmq:3.12-management
     container_name: rabbitmq
     restart: unless-stopped
     hostname: rabbitmq
