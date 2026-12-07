@@ -62,5 +62,5 @@ services:
 
 networks:
   default:
-    name: tgju-network
+    name: database-network
     external: true
